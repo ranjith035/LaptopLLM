@@ -1,0 +1,48 @@
+# LaptopLLM Hardware & Experiment Configuration
+hardware:
+  gpu_name: "NVIDIA GeForce GTX 1650 with Max-Q Design"
+  compute_capability: "7.5"
+  vram_total_mb: 4096
+  system_ram_gb: 16
+  safety_margin_mb: 600
+  # Calibrated from Experiment 001 on Qwen 2.5 3B Q4_K_M (~1570 MiB / 36 layers)
+  estimated_vram_per_layer_mb: 43.6
+
+paths:
+  llama_cpp_dir: "C:/LaptopLLM/llama.cpp"
+  llama_bench_exe: "C:/LaptopLLM/llama.cpp/build-cuda/bin/Release/llama-bench.exe"
+  llama_cli_exe: "C:/LaptopLLM/llama.cpp/build-cuda/bin/Release/llama-cli.exe"
+  llama_server_exe: "C:/LaptopLLM/llama.cpp/build-cuda/bin/Release/llama-server.exe"
+  nsys_exe: "C:/Program Files/NVIDIA Corporation/Nsight Systems 2024.6.2/target-windows-x64/nsys.exe"
+  model_path: "C:/LaptopLLM/models/qwen2.5-3b-q4.gguf"
+  model_7b_path: "C:/LaptopLLM/models/qwen2.5-7b-q4.gguf"
+  model_14b_path: "C:/LaptopLLM/models/qwen2.5-14b-q4.gguf"
+  results_csv: "experiments/results.csv"
+  results_7b_csv: "experiments/results_7b.csv"
+  results_kv_csv: "experiments/results_kv.csv"
+
+inference_defaults:
+  context_size: 2048
+  prompt_tokens: 512
+  gen_tokens: 128
+  repetitions: 3
+
+experiment_001:
+  layers_sweep: [0, 8, 16, 24, 99]
+  sample_interval_sec: 0.5
+  cooldown_sec: 5
+
+experiment_002:
+  layers_sweep: [0, 8, 12, 16, 20, 24, 99]
+  sample_interval_sec: 0.5
+  cooldown_sec: 5
+
+experiment_003:
+  kv_types: ["f16", "q8_0", "q4_0"]
+  layers_sweep: [22, 24, 26]
+  prompt_tokens: 2048
+  gen_tokens: 128
+  repetitions: 2
+  flash_attn: true
+  sample_interval_sec: 0.5
+  cooldown_sec: 5

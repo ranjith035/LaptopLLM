@@ -1,0 +1,15 @@
+timestamp,gpu_layers,prompt_tokens,gen_tokens,repetitions,prompt_tok_s,gen_tok_s,peak_vram_mb,mean_vram_mb,peak_ram_mb,mean_gpu_util_pct,mean_cpu_util_pct,peak_gpu_temp_c,status,error_detail,model,mmap_mode,load_mode
+1795952366.000478,23,512,128,2,0.0,0.0,166.48,166.48,7977.8,0.0,0.0,55.0,error,"ggml_cuda_init: found 1 CUDA devices (Total VRAM: 4095 MiB):
+  Device 0: NVIDIA GeForce GTX 1650 with Max-Q Design, compute capability 7.5, VMM: yes, VRAM: 4095 MiB
+The following devices will have suboptimal performance due to a lack of tensor cores:
+  Device 0: NVIDIA GeForce GTX 1650 with Max-Q Design
+Consider compiling with -DCMAKE_CUDA_ARCHITECTURES=""61-virtual;80-virtual"" and -DGGML_CUDA_FORCE_MMQ=ON to force the use of the Pascal code for Turing.
+error: invalid parameter for argument: -mmp",7b,mmap_on,
+1795952369.2285495,23,512,128,2,0.0,0.0,166.48,166.48,7943.02,0.0,0.0,55.0,error,"ggml_cuda_init: found 1 CUDA devices (Total VRAM: 4095 MiB):
+  Device 0: NVIDIA GeForce GTX 1650 with Max-Q Design, compute capability 7.5, VMM: yes, VRAM: 4095 MiB
+The following devices will have suboptimal performance due to a lack of tensor cores:
+  Device 0: NVIDIA GeForce GTX 1650 with Max-Q Design
+Consider compiling with -DCMAKE_CUDA_ARCHITECTURES=""61-virtual;80-virtual"" and -DGGML_CUDA_FORCE_MMQ=ON to force the use of the Pascal code for Turing.
+error: invalid parameter for argument: -mmp",7b,mmap_off_ram_preload,
+1795952613.300935,23,512,128,2,91.0,20.52,3940.92,3647.85,12457.73,74.97,28.48,66.0,ok,,7b,,mmap
+1795952647.8810327,23,512,128,2,91.47,20.31,3940.92,3696.91,9273.16,76.57,27.45,71.0,ok,,7b,,none

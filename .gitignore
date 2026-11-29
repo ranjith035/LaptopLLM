@@ -1,0 +1,18 @@
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large profiler binary traces (keep text summaries)
+profiling/reports/*.nsys-rep
+profiling/reports/*.sqlite
+
+# Raw logs & local model weights
+experiments/raw_logs/
+*.gguf
+*.bin
+
+# OS / IDE
+.DS_Store
+Thumbs.db
